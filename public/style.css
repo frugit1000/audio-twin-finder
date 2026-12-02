@@ -1,0 +1,99 @@
+/* Audio Twin Finder - styles façon Wrapped */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #0b0b14; color: #fff; min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  overflow-x: hidden;
+}
+.bg-glow {
+  position: fixed; inset: -20%;
+  background: radial-gradient(circle at 30% 30%, rgba(217,70,239,.25), transparent 40%),
+              radial-gradient(circle at 70% 70%, rgba(99,102,241,.25), transparent 40%),
+              radial-gradient(circle at 50% 90%, rgba(236,72,153,.2), transparent 40%);
+  animation: float 12s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes float { to { transform: translateY(-6%) scale(1.08); } }
+main { position: relative; width: 100%; max-width: 680px; padding: 32px 20px; text-align: center; }
+.view { animation: fadein .5s ease; }
+.hidden { display: none; }
+@keyframes fadein { from { opacity: 0; transform: translateY(14px); } }
+.emoji-big { font-size: 72px; margin-bottom: 16px; }
+.spin { animation: spin 1.2s ease-in-out infinite; }
+@keyframes spin { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+h1 { font-size: clamp(30px, 6vw, 46px); font-weight: 900;
+     background: linear-gradient(90deg, #f472b6, #a78bfa, #818cf8);
+     -webkit-background-clip: text; background-clip: text; color: transparent; }
+h2 { font-size: 22px; font-weight: 700; color: #e2e8f0; }
+.sub { color: #94a3b8; margin: 14px 0 26px; line-height: 1.6; font-size: 15px; }
+.note { color: #64748b; font-size: 12px; margin-top: 22px; line-height: 1.5; }
+.btn-primary {
+  display: inline-block; padding: 16px 36px; border: none; border-radius: 50px; cursor: pointer;
+  font-size: 17px; font-weight: 800; color: #fff;
+  background: linear-gradient(90deg, #ec4899, #d946ef, #8b5cf6);
+  box-shadow: 0 10px 40px rgba(168,85,247,.4); transition: transform .15s;
+}
+.btn-primary:hover { transform: scale(1.05); }
+.btn-secondary {
+  margin-top: 20px; padding: 12px 28px; border: none; border-radius: 50px; cursor: pointer;
+  font-size: 14px; font-weight: 600; color: #e2e8f0; background: #1e293b; transition: background .2s;
+}
+.btn-secondary:hover { background: #334155; }
+.progress { max-width: 380px; margin: 26px auto 0; height: 8px; background: #1e293b; border-radius: 99px; overflow: hidden; }
+#progress-bar { height: 100%; width: 0%; border-radius: 99px;
+  background: linear-gradient(90deg, #ec4899, #8b5cf6); transition: width .3s; }
+/* --- Compteur d'inscrits --- */
+.stats-counter {
+  display: inline-flex; align-items: baseline; gap: 8px;
+  background: rgba(30,41,59,.7); border: 1px solid rgba(168,85,247,.3);
+  border-radius: 99px; padding: 10px 22px; margin-bottom: 24px;
+}
+.stats-number { font-size: 26px; font-weight: 900;
+  background: linear-gradient(90deg,#ec4899,#8b5cf6);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stats-label { color: #94a3b8; font-size: 13px; }
+/* --- Cartes jumeaux --- */
+.twins-list { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; text-align: left; }
+.twin-card {
+  background: rgba(30,41,59,.75); backdrop-filter: blur(8px);
+  border: 1px solid rgba(168,85,247,.25); border-radius: 20px;
+  padding: 20px; display: flex; gap: 16px; align-items: center;
+}
+.twin-card img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: #334155; }
+.twin-avatar { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg,#ec4899,#8b5cf6);
+  display: flex; align-items: center; justify-content: center; font-size: 30px; flex-shrink: 0; }
+.twin-info { flex: 1; min-width: 0; }
+.twin-name { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.twin-score { font-size: 13px; font-weight: 800; color: #fff; background: linear-gradient(90deg,#ec4899,#8b5cf6);
+  padding: 3px 12px; border-radius: 99px; }
+.twin-meta { color: #94a3b8; font-size: 13px; margin-top: 4px; }
+.twin-common { color: #c4b5fd; font-size: 13px; margin-top: 8px; line-height: 1.5; }
+/* --- Contact & révélation mutuelle --- */
+.contact-box { background: rgba(30,41,59,.6); border: 1px solid rgba(168,85,247,.2);
+  border-radius: 16px; padding: 18px; margin: 0 0 22px; text-align: left; }
+.contact-title { font-size: 14px; font-weight: 700; }
+.contact-help { color: #94a3b8; font-size: 12px; margin: 6px 0 12px; line-height: 1.5; }
+.contact-form { display: flex; gap: 8px; }
+.contact-form input {
+  flex: 1; padding: 12px 14px; border-radius: 12px; border: 1px solid #334155;
+  background: #0b0b14; color: #fff; font-size: 14px; outline: none;
+}
+.contact-form input:focus { border-color: #a78bfa; }
+.btn-small { padding: 12px 18px; border: none; border-radius: 12px; cursor: pointer;
+  font-size: 13px; font-weight: 700; color: #fff;
+  background: linear-gradient(90deg,#ec4899,#8b5cf6); }
+.contact-saved { color: #34d399; font-size: 12px; margin-top: 8px; }
+.btn-reveal {
+  margin-top: 10px; padding: 9px 18px; border: none; border-radius: 99px; cursor: pointer;
+  font-size: 13px; font-weight: 700; color: #fff;
+  background: linear-gradient(90deg,#ec4899,#8b5cf6); transition: transform .15s;
+}
+.btn-reveal:hover { transform: scale(1.05); }
+.reveal-status { font-size: 13px; margin-top: 10px; }
+.reveal-waiting { color: #fbbf24; }
+.reveal-pending { color: #94a3b8; }
+.reveal-matched { color: #34d399; font-weight: 700; }
+.twin-contact { margin-top: 8px; font-size: 14px; color: #34d399; font-weight: 600; }
+.empty { color: #94a3b8; padding: 30px; font-size: 15px; line-height: 1.7; text-align: center; }
+.error { color: #f87171; font-size: 14px; margin-top: 16px; }

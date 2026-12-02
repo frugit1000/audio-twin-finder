@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Audio Twin Finder 🔍🧬</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <main id="app">
+    <!-- Écran d'accueil -->
+    <section id="view-login" class="view">
+      <div class="emoji-big">🧬🎧</div>
+      <h1>Audio Twin Finder</h1>
+      <p class="sub">Spotify Wrapped 2026 te donne un jumeau anonyme.<br>Ici, tu peux trouver le tien <strong>pour de vrai</strong> : connecte-toi, et on te matche avec les autres inscrits aux goûts identiques.</p>
+
+      <!-- Compteur d'inscrits -->
+      <div id="stats-counter" class="stats-counter hidden">
+        <span class="stats-number" id="stats-number">0</span>
+        <span class="stats-label">inscrit·e<span id="stats-s">s</span> recherchent leur jumeau</span>
+      </div>
+
+      <button id="btn-login" class="btn-primary">Se connecter avec Spotify</button>
+      <p class="note">🔑 Connexion officielle Spotify (OAuth PKCE). Nous ne voyons jamais ton mot de passe, et seul ton top artistes/tracks est stocké.</p>
+    </section>
+
+    <!-- Analyse -->
+    <section id="view-analyse" class="view hidden">
+      <div class="emoji-big spin">🧬</div>
+      <h2 id="analyse-msg">Connexion à Spotify…</h2>
+      <div class="progress"><div id="progress-bar"></div></div>
+    </section>
+
+    <!-- Résultats -->
+    <section id="view-result" class="view hidden">
+      <h1>Voici tes jumeaux 🧬</h1>
+      <p class="sub" id="result-sub"></p>
+
+      <!-- Ton contact (requis pour la révélation mutuelle) -->
+      <div class="contact-box">
+        <p class="contact-title">✉️ Ton contact (Instagram, Discord, Telegram…)</p>
+        <p class="contact-help">Il ne sera visible <strong>que</strong> par les jumeaux qui se seront eux aussi révélés à toi.</p>
+        <div class="contact-form">
+          <input type="text" id="contact-input" placeholder="@moninsta ou monpseudo#discord" maxlength="100" />
+          <button id="btn-contact" class="btn-small">Enregistrer</button>
+        </div>
+        <p id="contact-saved" class="contact-saved hidden">✅ Contact enregistré !</p>
+      </div>
+
+      <div id="twins-list" class="twins-list"></div>
+      <button id="btn-refresh" class="btn-secondary">↺ Actualiser les matchs</button>
+      <p class="note" id="me-note"></p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
